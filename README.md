@@ -1,6 +1,8 @@
 # Document Q&A Assistant using RAG
 
-This project is a small, local Retrieval-Augmented Generation assistant for questions about Indian space exploration. It loads Wikipedia extracts and other local PDF, Markdown, or text files, splits them into overlapping chunks, embeds them with `all-MiniLM-L6-v2`, and searches a persistent ChromaDB collection. A local Ollama model answers from the retrieved evidence when available; otherwise, the chat shows the most relevant passages directly. The Streamlit chat shows which files supported each answer. No paid APIs or cloud inference are used.
+This project is a small, local Retrieval-Augmented Generation assistant for questions about Indian space exploration. It loads Wikipedia extracts and other local PDF, Markdown, or text files, splits them into overlapping chunks, embeds them with `all-MiniLM-L6-v2`, and searches a persistent ChromaDB collection. A local Ollama model answers from the retrieved evidence when available; otherwise, the chat selects one relevant source sentence as an extractive fallback. The Streamlit chat shows which files supported each answer. No paid APIs or cloud inference are used.
+
+For a detailed architecture and contributor guide intended for Claude Code, see [CLAUDE.md](./CLAUDE.md).
 
 ## Architecture
 
@@ -68,6 +70,7 @@ Use `--retrieval-only` to compare source ranking without Ollama; generated-answe
 ```text
 .
 ├── AGENTS.md
+├── CLAUDE.md
 ├── .github/copilot-instructions.md
 ├── app/streamlit_app.py
 ├── data/raw/                 # input .txt, .md, and .pdf files
@@ -91,7 +94,7 @@ Use `--retrieval-only` to compare source ranking without Ollama; generated-answe
 
 ## Evaluation results
 
-Ollama is not installed in the current environment, so full answer generation could not be measured. The table separates measured retrieval-only results from metrics that require Ollama. The retrieval-only run was `python scripts/evaluate.py --retrieval-only --top-k 4`; run the normal command after starting Ollama to measure all metrics. See [eval/results/summary.md](eval/results/summary.md) and [eval/results/results.csv](eval/results/results.csv) for the recorded retrievals.
+The committed evaluation is a retrieval-only run because Ollama was unavailable when those measurements were recorded. Generated-answer metrics were not measured in that run. Use the normal command after starting Ollama to measure them with the current project; see [eval/results/summary.md](eval/results/summary.md) and [eval/results/results.csv](eval/results/results.csv) for the recorded retrievals.
 
 | Metric | Measured result |
 |---|---:|
