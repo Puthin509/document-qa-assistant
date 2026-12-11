@@ -1,0 +1,33 @@
+"""Central settings for the document Q&A assistant."""
+
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+RAW_DIR = ROOT_DIR / "data" / "raw"
+CHROMA_DIR = ROOT_DIR / "chroma_db"
+EVAL_QUESTIONS_PATH = ROOT_DIR / "eval" / "test_questions.json"
+EVAL_RESULTS_DIR = ROOT_DIR / "eval" / "results"
+
+CHUNK_SIZE = 800
+CHUNK_OVERLAP = 150
+MIN_CHUNK_LENGTH = 50
+TOP_K = 4
+MIN_SCORE = 0.0
+EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+OLLAMA_MODEL = "llama3.2:3b"
+OLLAMA_TEMPERATURE = 0.1
+OLLAMA_NUM_CTX = 4096
+COLLECTION_NAME = "isro_documents"
+EMBEDDING_BATCH_SIZE = 32
+CHROMA_BATCH_SIZE = 100
+STREAMLIT_PORT = 8501
+SOURCE_SNIPPET_LENGTH = 300
+FALLBACK_MIN_QUERY_TERM_MATCHES = 2
+EVALUATION_TOP_K = TOP_K
+SIDEBAR_TOP_K_MIN = 1
+SIDEBAR_TOP_K_MAX = 10
+SIDEBAR_TOP_K_DEFAULT = TOP_K
+WIKIPEDIA_API_URL = "https://en.wikipedia.org/w/api.php"
+WIKIPEDIA_USER_AGENT = "LocalStudentRAGAssistant/1.0 (educational project)"
+REQUEST_TIMEOUT_SECONDS = 30
+WIKIPEDIA_REQUEST_PAUSE_SECONDS = 0.1
